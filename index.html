@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Malla Curricular - Abogacía UBA</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Mathelo+Sans&display=swap');
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+      color: #000;
+    }
+    h2 {
+      background-color: #83394A;
+      padding: 10px;
+      border-radius: 5px;
+      font-family: 'Mathelo Sans', sans-serif;
+      color: #000;
+    }
+    .ciclo {
+      margin-bottom: 30px;
+    }
+    .columnas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .columna {
+      background-color: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      flex: 1;
+      min-width: 250px;
+    }
+    .materia {
+      padding: 8px;
+      margin: 5px 0;
+      background-color: #E4879E;
+      border-radius: 5px;
+      cursor: pointer;
+      position: relative;
+      font-family: 'Times New Roman', serif;
+      color: #000;
+    }
+    .materia.bloqueada {
+      background-color: #ddd !important;
+      color: #777;
+      cursor: not-allowed;
+    }
+    .materia.aprobada {
+      text-decoration: line-through;
+      background-color: #b7e4c7 !important;
+    }
+    .tooltip {
+      position: absolute;
+      top: 50%;
+      left: 105%;
+      transform: translateY(-50%);
+      background-color: #333;
+      color: #fff;
+      padding: 5px;
+      border-radius: 5px;
+      white-space: nowrap;
+      display: none;
+      z-index: 10;
+    }
+    .materia:hover .tooltip {
+      display: block;
+    }
+    .puntos {
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Malla Curricular - Abogacía (UBA)</h1>
+
+  <div id="contenedor"></div>
+
+  <script>
+    const materias = [
+      {
+        ciclo: 'CBC',
+        titulo: 'Ciclo Básico Común',
+        columnas: [
+          {
+            nombre: 'CBC',
+            materias: [
+              'Int. al Pensamiento Científico',
+              'Int. Con. Sociedad y Estado',
+              'Sociología',
+              'Ciencia Política',
+              'Prin. Gen. del Derecho Latinoamericano',
+              'Prin. de DDHH y Derecho Constitucional'
+            ]
+          }
+        ]
+      },
+      {
+        ciclo: 'CPC',
+        titulo: 'Ciclo Profesional Común',
+        columnas: [
+          {
+            nombre: 'Primer y Segundo Año',
+            materias: [
+              {
+                nombre: 'Teoría General del Derecho',
+                requisitos: [
+                  'Int. al Pensamiento Científico',
+                  'Int. Con. Sociedad y Estado',
+                  'Sociología',
+                  'Ciencia Política',
+                  'Prin. Gen. del Derecho Latinoamericano',
+                  'Prin. de DDHH y Derecho Constitucional'
+                ]
+              },
+              {
+                nombre: 'Teoría del Estado',
+                requisitos: [
+                  'Int. al Pensamiento Científico',
+                  'Int. Con. Sociedad y Estado',
+                  'Sociología',
+                  'Ciencia Política',
+                  'Prin. Gen. del Derecho Latinoamericano',
+                  'Prin. de DDHH y Derecho Constitucional'
+                ]
+              },
+              {
+                nombre: 'DDHH y Garantías',
+                requisitos: [
+                  'Int. al Pensamiento Científico',
+                  'Int. Con. Sociedad y Estado',
+                  'Sociología',
+                  'Ciencia Política',
+                  'Prin. Gen. del Derecho Latinoamericano',
+                  'Prin. de DDHH y Derecho Constitucional'
+                ]
+              },
+              {
+                nombre: 'Elementos de Derecho Constitucional',
+                requisitos: ['Teoría del Estado']
+              },
+              {
+                nombre: 'Elementos de Derecho Civil',
+                requisitos: [
+                  'Int. al Pensamiento Científico',
+                  'Int. Con. Sociedad y Estado',
+                  'Sociología',
+                  'Ciencia Política',
+                  'Prin. Gen. del Derecho Latinoamericano',
+                  'Prin. de DDHH y Derecho Constitucional'
+                ]
+              },
+              { nombre: 'Obligaciones Civiles y Comerciales', requisitos: ['Elementos de Derecho Civil'] },
+              { nombre: 'Elementos de Derecho Comercial', requisitos: ['Elementos de Derecho Civil'] },
+              { nombre: 'Contratos Civiles y Comerciales', requisitos: ['Obligaciones Civiles y Comerciales'] },
+              { nombre: 'Elementos de Derecho Procesal Civil y Comercial', requisitos: ['Obligaciones Civiles y Comerciales'] },
+              { nombre: 'Elementos de Derecho Penal y de Procesal Penal', requisitos: ['DDHH y Garantías', 'Teoría General del Derecho'] },
+              { nombre: 'Elementos de Derechos Reales', requisitos: ['Obligaciones Civiles y Comerciales'] },
+              { nombre: 'Elementos de Derecho Administrativo', requisitos: ['Elementos de Derecho Constitucional', 'DDHH y Garantías', 'Obligaciones Civiles y Comerciales'] },
+              { nombre: 'Elementos de Derecho del Trabajo y de la Seguridad Social', requisitos: ['Elementos de Derecho Constitucional', 'Contratos Civiles y Comerciales'] },
+              {
+                nombre: 'Elementos de Análisis Económico y Financiero',
+                requisitos: [
+                  'Int. al Pensamiento Científico',
+                  'Int. Con. Sociedad y Estado',
+                  'Sociología',
+                  'Ciencia Política',
+                  'Prin. Gen. del Derecho Latinoamericano',
+                  'Prin. de DDHH y Derecho Constitucional'
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        ciclo: 'CPO',
+        titulo: 'Ciclo Profesional Orientado',
+        columnas: [
+          {
+            nombre: 'Cuarto Año en Adelante',
+            materias: [
+              { nombre: 'Derecho Internacional Público', requisitos: ['Elementos de Derecho Constitucional', 'DDHH y Garantías', 'Contratos Civiles y Comerciales'] },
+              { nombre: 'Sociedades Civiles y Comerciales', requisitos: ['Contratos Civiles y Comerciales', 'Elementos de Derecho Comercial'] },
+              { nombre: 'Derecho de Familia y Sucesiones', requisitos: ['Contratos Civiles y Comerciales', 'Elementos de Derechos Reales'] },
+              { nombre: 'Derecho Internacional Privado', requisitos: ['Derecho de Familia y Sucesiones', 'Elementos de Derecho Comercial'] },
+              { nombre: 'Finanzas Públicas y Derecho Tributario', requisitos: ['Elementos de Derecho Administrativo', 'Elementos de Derecho Penal y de Procesal Penal'] },
+              { nombre: 'Lengua Extranjera' }
+            ]
+          },
+          {
+            nombre: 'Materias orientadas y electivas',
+            puntos: true,
+            materias: [
+              'Orientación específica (20 Puntos.)',
+              'Libre elección (8 Puntos)',
+              'Derecho Constitucional Profundizado (4 Puntos)',
+              'Derecho de la Integración (4 Puntos)',
+              'Filosofía del Derecho (4 Puntos)',
+              'Ciencias Sociales (4 Puntos)',
+              'Derecho Procesal / Clínica jurídica (6 Puntos)',
+              'Práctica Profesional (19 Puntos)'
+            ]
+          }
+        ]
+      }
+    ];
+
+    const aprobadas = JSON.parse(localStorage.getItem('materiasAprobadas') || '[]');
+
+    function guardar() {
+      localStorage.setItem('materiasAprobadas', JSON.stringify(aprobadas));
+    }
+
+    function crearMateria(nombre, requisitos = [], esPunto = false) {
+      const div = document.createElement('div');
+      div.className = 'materia';
+      div.textContent = nombre;
+      if (aprobadas.includes(nombre)) div.classList.add('aprobada');
+
+      const checkBloqueo = () => requisitos.length && !requisitos.every(r => aprobadas.includes(r));
+      if (checkBloqueo()) {
+        div.classList.add('bloqueada');
+        const tooltip = document.createElement('div');
+        tooltip.className = 'tooltip';
+        tooltip.textContent = 'Requiere: ' + requisitos.filter(r => !aprobadas.includes(r)).join(', ');
+        div.appendChild(tooltip);
+      }
+
+      div.onclick = () => {
+        if (div.classList.contains('bloqueada')) return;
+        div.classList.toggle('aprobada');
+        const idx = aprobadas.indexOf(nombre);
+        if (idx === -1) aprobadas.push(nombre);
+        else aprobadas.splice(idx, 1);
+        guardar();
+        location.reload();
+      };
+      return div;
+    }
+
+    const contenedor = document.getElementById('contenedor');
+    materias.forEach(bloque => {
+      const divCiclo = document.createElement('div');
+      divCiclo.className = 'ciclo';
+      const h2 = document.createElement('h2');
+      h2.textContent = `${bloque.titulo}`;
+      divCiclo.appendChild(h2);
+
+      const columnasDiv = document.createElement('div');
+      columnasDiv.className = 'columnas';
+      bloque.columnas.forEach(col => {
+        const colDiv = document.createElement('div');
+        colDiv.className = 'columna';
+
+        const puntosContador = col.puntos ? document.createElement('div') : null;
+        if (puntosContador) {
+          puntosContador.className = 'puntos';
+          const puntosTotales = col.materias.map(m => parseInt(m.match(/\d+/))).reduce((a, b) => a + b, 0);
+          const puntosAprobados = col.materias.map(m => aprobadas.includes(m) ? parseInt(m.match(/\d+/)) : 0).reduce((a, b) => a + b, 0);
+          puntosContador.textContent = `Puntos: ${puntosAprobados} / ${puntosTotales}`;
+          colDiv.appendChild(puntosContador);
+        }
+
+        const tituloCol = document.createElement('h3');
+        tituloCol.textContent = col.nombre;
+        colDiv.appendChild(tituloCol);
+
+        col.materias.forEach(m => {
+          const materiaDiv = typeof m === 'string'
+            ? crearMateria(m)
+            : crearMateria(m.nombre, m.requisitos);
+          colDiv.appendChild(materiaDiv);
+        });
+        columnasDiv.appendChild(colDiv);
+      });
+
+      divCiclo.appendChild(columnasDiv);
+      contenedor.appendChild(divCiclo);
+    });
+  </script>
+</body>
+</html>
